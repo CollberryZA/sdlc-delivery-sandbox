@@ -1,21 +1,30 @@
 # LedgerFlow | Agile Delivery Simulation Sandbox
 
-**Simulation Sandbox** repository demonstrating end-to-end Scrum Master & Technical Project Management governance across a multi-sprint, AI-native expense and tax-deduction platform (**LedgerFlow**).
+End-to-end Scrum Master and Technical Project Management simulation sandbox demonstrating delivery governance, sprint cadence, engineering workflow controls, and release verification across a multi-sprint, AI-native expense and tax-deduction platform (**LedgerFlow**).
 
-> **Note:** This is a sanitized **Simulation Sandbox** used for portfolio evidence—demonstrating Jira backlog architecture, Confluence governance, GitFlow, and workflow automation.
+## Linked Workspaces & Artifacts
 
-## Delivery Governance & Tooling
-- **Jira Space (`SBX`):** 7 Epics, 50 Stories/Tasks across Sprints 0–4 (`To Do → In Progress → In Review → QA/UAT → Done`)
-- **Confluence Space:** Root Governance (*BRS, Visibility, Scorecards/KPIs, Architecture, Team Norms*) + Sprint Ceremony records (*Planning, Refinement, Review Outcomes, Retrospectives*)
-- **Automation:** GitHub PR merge → auto-transition Jira ticket to `Done` + 48h stale-blocker alerts
+* **Jira Project:** `LedgerFlow - Project Sandbox` (`LF`) — Backlog, Sprints 1–4, Epics (`LF-2`–`LF-5`, `LF-19`–`LF-25`), and child stories/tasks.
+* **Confluence Space:** `LedgerFlow - Sandbox` (`LS`) — Project documentation aligned to the DigiBerry Master SDLC & Portfolio Hub (`00`–`20`):
+  1. [LF-01: Start-Up & Governance](https://dbagiletrainingworkshop.atlassian.net/wiki/x/HgC_Ag) — Charter, isolation boundary, RACI, working agreements, DoR/DoD, and RAID log.
+  2. [LF-02: System Architecture & Technical Docs](https://dbagiletrainingworkshop.atlassian.net/wiki/x/BgC8Ag) — System architecture, persistence/queries, API/security/events, UI/sidecar scope, and CI/CD delivery stages.
+  3. [LF-03: UI Wireframes & Prototypes](https://dbagiletrainingworkshop.atlassian.net/wiki/x/BwDGAg) — User journeys, screen flows, prototype decisions, validation states, and accessibility checks.
+  4. [LF-04: Sprints & Ceremonies](https://dbagiletrainingworkshop.atlassian.net/wiki/x/NQC_Ag) — Sprint goals, capacity calculations, committed scope, and Planning, Refinement, Review/Demo, and Retrospective records.
+  5. [LF-05: Scrum Master & Team Metrics](https://dbagiletrainingworkshop.atlassian.net/wiki/x/CYC8Ag) — Velocity, cycle time, Schedule Performance Index (SPI), capacity, and rescue trigger tracking.
+  6. [LF-06: Status Updates & Evidence](https://dbagiletrainingworkshop.atlassian.net/wiki/x/LIC7Ag) — RAG status reporting, blockers/rescue watch, release readiness, and verification proof.
 
-## Sprint Roadmap
-- **Sprint 0 (Governance):** Team Norms, Working Agreement, Definition of Ready, Definition of Done, GitFlow, Code Review Standards
-- **Sprint 1 (Backend & Events):** PostgreSQL persistence, JPA, Redis/Mongo caching, REST + GraphQL APIs, Kafka events, OpenTelemetry
-- **Sprint 2 (Frontend Workspace):** React + Vite + TypeScript dashboard, Expenses CRUD, Mileage log, Receipt OCR UI, Deductions view
-- **Sprint 3 (DevOps & Cloud):** Distroless Docker, Kubernetes, Lambda + Textract OCR, GitHub Actions OIDC, CloudFormation, cost guardrails
-- **Sprint 4 (AI & RAG):** Python sidecar, pgvector embeddings, RAG deduction suggestions, MCP server, multi-agent classification
+## Repository Structure & Workflow Conventions
 
-## Branching Convention (GitFlow)
-- `main` (protected) ← `develop` ← `feature/SBX-<ticket>-<short-description>`
-- Every branch and Pull Request references its Jira issue key (e.g., `SBX-32`).
+* `.github/workflows/` — GitHub Actions CI workflow automation (including unit test checks).
+* `.github/pull_request_template.md` — Pull request template structured around Jira issue tracking.
+* `src/` — Application and test code (including health payload generator unit tests).
+* `package.json` — Project start and test scripts.
+
+### Jira & Git Traceability
+* Reference Jira issue keys in the `[LF-XX]` format (for example, `[LF-02]` or `[LF-20]`) across branches, commits, and pull requests so code changes map cleanly back to sprint backlog items and Confluence evidence.
+
+## Governance & Delivery Guardrails
+
+* **Net Committable Capacity:** `Available Hours × 0.75`
+* **Mandatory Rescue Trigger:** `SPI < 0.80` or two consecutive missed sprint goals
+* **Clean-Room Policy:** Synthetic data only — zero real PII, production credentials, or confidential secrets in sandbox artifacts.
