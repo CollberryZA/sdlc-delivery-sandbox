@@ -23,6 +23,13 @@ End-to-end Scrum Master and Technical Project Management simulation sandbox demo
 ### Jira & Git Traceability
 * Reference Jira issue keys in the `[LF-XX]` format (for example, `[LF-02]` or `[LF-20]`) across branches, commits, and pull requests so code changes map cleanly back to sprint backlog items and Confluence evidence.
 
+* ## Delivery Evidence & Visibility (Use Case 01: LedgerFlow)
+
+- **Confluence Hub (`LS`):** Use Case 01 — LedgerFlow (Overview + Image 01–04 child pages)
+- **Governance & Portfolio Spaces:** `SDCL` (standards/DoR/DoD/GitFlow) and `CO` (gap tracker & analytics)
+- **Jira Projects (`LF`, `CTP`, `CMD`):** Referenced by key (`LF-26`–`LF-31`, `LF-50`, `LF-57`, `LF-58`, `LF-74`, `LF-17`, `LF-18`). *Note: Jira boards and projects are currently private; sanitized screenshots and Confluence child pages provide external visibility.*
+- **Clean-Room Rule:** Synthetic/sandbox data only; no PII, credentials, or proprietary employer records.
+
 ## Governance & Delivery Guardrails
 
 * **Net Committable Capacity:** `Available Hours × 0.75`
